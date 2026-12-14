@@ -23,6 +23,14 @@
 - Use project-documented run commands and environment names unchanged in manual verification unless the task explicitly changes them. Verify the actual running URL and port from authoritative project knowledge or the process before writing a command; do not guess or silently substitute ports.
 - Do not change an existing PR from ready for review back to draft. Use draft only when creating a new PR or when the user explicitly requests draft.
 
+## Task checklist
+
+- Before starting a task, post a checklist of the actions you will take and show it to the user. Do not begin implementation until the checklist is visible in the conversation.
+- Make every checklist item testable and verifiable. Each item names the action, the evidence that proves it (a command, file check, test, or response), and the expected result.
+- Track each item as pending, in progress, or done. Continue through the list until every item is completed or the stop-and-report rule applies.
+- If an item is impossible, blocked, or needs human intervention, stop immediately and report the item, the exact reason, and what the user must provide or decide. Do not skip it, substitute an untestable claim, or continue as if it passed.
+- Complete every checklist item, run each item's verification, and report each result before declaring the task complete.
+
 ## Local service operations
 
 For service requests about `nala.yml`—configuration, running state, run/stop, logs, or branch—read and follow the [Nala Ctrl service-operations skill](.agents/skills/nala-ctrl-service-operations/SKILL.md). Use the unauthenticated loopback API at `http://127.0.0.1:47654` only after `GET /v1/health` confirms `mode=desktop`; it is served by the user's Nala Ctrl desktop app and shares its Manager. Do not start `nala-ctrl api serve`, `go run . api serve`, another checkout, or the desktop UI as a fallback. Use only projects already loaded for API operations; never call `/v1/projects/load` or register a worktree as a project.
